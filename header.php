@@ -28,6 +28,8 @@ if (empty($_SESSION['csrf_token'])) {
         : hash('sha256', uniqid(mt_rand(), true).mt_rand().microtime(true));
 }
 define('NAFLM_CSRF_TOKEN', $_SESSION['csrf_token']);
+// MySQL wrapper to use mysqli for PHP7 support
+require_once('lib/mysqli_wrapper.php');
 
 /*********************
  *   General
@@ -168,9 +170,9 @@ require_once('lib/class_match_htmlout.php');
 /********************
  *   Final setup
  ********************/
-if (!is_writable(IMG)) {
-    die('NAFLM needs to be able to write to the <i>images</i> directory in order to work properly. Please check the directory permissions.');
-}
+//if (!is_writable(IMG)) {
+//    die('NAFLM needs to be able to write to the <i>images</i> directory in order to work properly. Please check the directory permissions.');
+//}
 sortgamedata(); # Game data files are unsorted, make them pretty for display purposes.
 
 /********************

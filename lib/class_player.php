@@ -412,7 +412,7 @@ class Player
          * Regret selling player (un-sell).
          */
         global $rules;
-        $lid = get_alt_col('teams', 'team_id?', $this->owned_by_team_id, 'f_lid');
+        $lid = get_alt_col('teams', 'team_id', $this->owned_by_team_id, 'f_lid');
         setupGlobalVars(T_SETUP_GLOBAL_VARS__LOAD_LEAGUE_SETTINGS, array('lid' => (int) $lid)); // Load correct $rules for league.
         if (!$this->is_sold || $this->is_dead)
             return false;
@@ -934,7 +934,7 @@ class Player
         $query = "SELECT getPlayerStatus($player_id,$match_id) AS 'inj'";
         // Determine what status is.
         $result = mysql_query($query);
-        if (is_resource($result) && mysql_num_rows($result) > 0) {
+        if (mysql_num_rows($result) > 0) {
             $row = mysql_fetch_assoc($result);
             switch ($row['inj']) {
                 case NONE: return NONE;
